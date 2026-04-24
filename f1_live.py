@@ -262,7 +262,7 @@ def schedule_fetch():
         time.sleep(30)
 
 if __name__ == "__main__":
-    port = int(os.environ.get('PORT', 8000))
+    port = int(os.environ.get('PORT', 8080))
     fetch_live_data()
     threading.Thread(target=schedule_fetch, daemon=True).start()
     app.run(host='0.0.0.0', port=port)
