@@ -240,4 +240,29 @@ if __name__ == "__main__":
     print("\nHTML update code to add to your index.html (before </body>):\n")
     print(add_html_update_functions())
     print("\nRun this script with: python f1_live.py")
-    print("Then schedule it to run automatically or run it manually before viewing your HTML.")
+    print("Then schedule it to run manually before viewing your HTML.")
+
+from flask import Flask, send_file, jsonify
+import threading
+import time
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return send_file('index.html')
+
+@app.route('/f1_data.json')
+def data():
+    return send_file('f1_data.json')
+
+def schedule_fetch():
+    while True:
+        fetch_live_data()
+        time.sleep(30)
+
+if __name__ == "__main__":
+    port = int(os.environ.get('PORT', 8000))
+    fetch_live_data()
+    threading.Thread(target=schedule_fetch, daemon=True).start()
+    app.run(host='0.0.0.0', port=port)
